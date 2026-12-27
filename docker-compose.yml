@@ -1,0 +1,19 @@
+services:
+  startyping-web:
+    build: .
+    ports:
+      - "8090:8090"
+    environment:
+      LISTEN: 0.0.0.0:8090
+      DATA_DIR: /data
+      DATABASE: /data/star_typing.db
+      WEB_DIR: /app
+      DIST_DIR: /app/frontend/dist
+      TTS_CACHE_DIR: /data/tts
+      MOBILE_MODULE_DIR: /app/frontend/dist/mobile-module
+      TRANSLATE_OFFLINE: "1"
+      PURE_GO: "1"
+    volumes:
+      - ./data:/data
+      - ./frontend/dist:/app/frontend/dist:ro
+    restart: unless-stopped

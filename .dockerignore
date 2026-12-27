@@ -1,0 +1,9 @@
+.git
+.github
+data
+dist
+*.db
+*.db-*
+.env
+startyping-web
+startyping-web.exe

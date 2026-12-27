@@ -10,10 +10,12 @@ github.com/Teslyar75/Go_Web_Star_Typing/pkg/startyping
 
 Связанные репозитории:
 
-- ядро: [Go_Web_Star_Typing](https://github.com/Teslyar75/Go_Web_Star_Typing) (зафиксирован коммит `b988fea8998736b7271d9f0f54c67db6d7c4c94f`);
+- ядро: [Go_Web_Star_Typing](https://github.com/Teslyar75/Go_Web_Star_Typing);
 - эталонный фронт: [Wed_Star_Typing_Version](https://github.com/Teslyar75/Wed_Star_Typing_Version);
 - десктоп: [Star_Typing_GO_Version](https://github.com/Teslyar75/Star_Typing_GO_Version);
 - MyLingoStar: [GO_New_MyLingoStar-](https://github.com/Teslyar75/GO_New_MyLingoStar-).
+
+Ядро лежит рядом: `../Go_Web_Star_Typing` (строка `replace` в `go.mod`). После публикации ядра её заменит номер версии.
 
 ## Архитектура
 
@@ -28,14 +30,12 @@ pkg/startyping         Open / ServeWeb / Handler
         │
         ├── SQLite star_typing.db
         ├── /api/*          пилоты, языки, документы, TTS, Орион, учитель…
-        ├── /               frontend/dist или встроенная заглушка
+        ├── /               встроенный интерфейс или DIST_DIR
         ├── /mobile-module/ сборка MyLingoStar
         └── /healthz        ok / problem
 ```
 
 `cmd/startyping-web` читает флаги и переменные окружения, передаёт их в `startyping.Options` и вызывает `startyping.ServeWeb`. SIGINT и SIGTERM останавливают HTTP-сервер и закрывают базу.
-
-Если в `frontend/dist` нет `index.html`, сервер показывает встроенную заглушку ядра: API при этом уже работает.
 
 ## Быстрый старт
 
@@ -66,24 +66,15 @@ $env:CGO_ENABLED=0
 go build -trimpath -o dist/startyping-web.exe ./cmd/startyping-web
 ```
 
-## Фронт из Wed_Star_Typing_Version
+## Интерфейс
 
-Соберите SPA отдельно и положите результат в `frontend/dist` этого репозитория (нужен `index.html`):
+Сайт и мобильный модуль MyLingoStar встроены в ядро: отдельно собирать и подключать их не нужно. Обновляет их `scripts/update-site.sh` в репозитории ядра.
 
-```bash
-git clone https://github.com/Teslyar75/Wed_Star_Typing_Version.git
-cd Wed_Star_Typing_Version/frontend
-npm ci
-npm run build
-```
+Чтобы проверить свою сборку, укажите её папку: `DIST_DIR` (или `WEB_DIR` — корень Wed_Star_Typing_Version) и `MOBILE_MODULE_DIR`.
 
-Затем скопируйте содержимое `frontend/dist` эталона в `Web_Star_Typing_GO_Version/frontend/dist`. Если в сборке есть папка `mobile-module`, сервер отдаст её по `/mobile-module/`. Иначе укажите путь явно:
+## Озвучка
 
-```bash
-./dist/startyping-web -mobile-module-dir /path/to/mobile-module
-```
-
-Либо задайте `WEB_DIR` на корень клона `Wed_Star_Typing_Version`: ядро само найдёт `frontend/dist` и `frontend/dist/mobile-module`.
+Голоса даёт компонент `edge-tts` — тот же, что в версиях на Python: `pip install edge-tts`. Программа ищет его в `EDGE_TTS`, в папке `tools` рядом с собой, в `.venv` папки `DESKTOP_DATA_DIR` и в `PATH`. Без него говорит голос браузера.
 
 ## Переменные окружения
 
@@ -106,13 +97,13 @@ npm run build
 
 ## Docker
 
-Соберите фронт в `frontend/dist`, затем:
+Интерфейс уже внутри образа:
 
 ```bash
 docker compose up --build
 ```
 
-`docker-compose.yml` публикует порт 8090, монтирует `./data` для `star_typing.db` и `./frontend/dist` только для чтения. Если `frontend/dist` пуст, откроется встроенная заглушка, API останется доступен.
+`docker-compose.yml` публикует порт 8090 и монтирует `./data` для `star_typing.db`. Интерфейс встроен в программу; чтобы подставить свою сборку, положите её в `./frontend/dist`.
 
 Образ собирается в два этапа: `golang:1.27.5` с `CGO_ENABLED=0`, затем тонкий runtime без компилятора.
 

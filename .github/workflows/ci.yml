@@ -1,0 +1,39 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: |
+          files="$(gofmt -l .)"
+          if [ -n "$files" ]; then
+            echo "$files"
+            exit 1
+          fi
+      - name: go vet
+        run: go vet ./...
+      - name: go test
+        run: go test ./...
+      - name: CGO_ENABLED=0 build
+        run: go build -trimpath -o dist/startyping-web ./cmd/startyping-web
+        env:
+          CGO_ENABLED: "0"
+      - name: CGO_ENABLED=0 Windows amd64
+        if: runner.os == 'Linux'
+        run: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -o dist/startyping-web.exe ./cmd/startyping-web

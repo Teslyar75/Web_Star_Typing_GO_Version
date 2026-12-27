@@ -1,0 +1,12 @@
+/startyping-web
+/startyping-web.exe
+/dist/
+*.exe
+/data/*
+!/data/.gitkeep
+frontend/dist/*
+!frontend/dist/.gitkeep
+.env
+*.db
+*.db-*
+jwt_secret

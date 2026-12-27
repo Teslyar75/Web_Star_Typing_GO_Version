@@ -1,6 +1,7 @@
 /startyping-web
 /startyping-web.exe
 /dist/
+*.exe
 /data/*
 !/data/.gitkeep
 frontend/dist/*

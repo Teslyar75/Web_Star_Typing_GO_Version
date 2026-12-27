@@ -15,7 +15,7 @@ github.com/Teslyar75/Go_Web_Star_Typing/pkg/startyping
 - десктоп: [Star_Typing_GO_Version](https://github.com/Teslyar75/Star_Typing_GO_Version);
 - MyLingoStar: [GO_New_MyLingoStar-](https://github.com/Teslyar75/GO_New_MyLingoStar-).
 
-Ядро лежит рядом: `../Go_Web_Star_Typing` (строка `replace` в `go.mod`). После публикации ядра её заменит номер версии.
+Версия ядра закреплена в `go.mod`. Чтобы править ядро рядом, создайте `go.work` с папками проекта и `../Go_Web_Star_Typing`.
 
 ## Архитектура
 

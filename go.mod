@@ -2,7 +2,7 @@ module github.com/Teslyar75/Web_Star_Typing_GO_Version
 
 go 1.27.5
 
-require github.com/Teslyar75/Go_Web_Star_Typing v0.0.0-20261227135407-b988fea89987
+require github.com/Teslyar75/Go_Web_Star_Typing v0.0.0-20261227155345-b7ad5d659b83
 
 require (
 	github.com/dustin/go-humanize v1.1.0 // indirect
@@ -19,5 +19,3 @@ require (
 	modernc.org/memory v1.12.1 // indirect
 	modernc.org/sqlite v1.64.0 // indirect
 )
-
-replace github.com/Teslyar75/Go_Web_Star_Typing => ../Go_Web_Star_Typing
